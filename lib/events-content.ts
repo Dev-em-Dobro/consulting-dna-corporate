@@ -1,6 +1,6 @@
 import "server-only";
 import { getList } from "@/lib/cms/client";
-import { events as staticEvents, herLeadershipLinks, type LeadershipEvent } from "@/lib/events";
+import { events as staticEvents, herLeadershipLinks, type EventLink, type LeadershipEvent } from "@/lib/events";
 
 type CmsEvent = Record<string, unknown>;
 
@@ -29,12 +29,12 @@ function mapEvent(item: CmsEvent): LeadershipEvent | null {
   if (!slug || !title || !category || !kind || !dateLabel) return null;
 
   const links = Array.isArray(item.links)
-    ? item.links.flatMap((value) => {
+    ? item.links.flatMap((value): EventLink[] => {
         if (!value || typeof value !== "object") return [];
         const link = value as Record<string, unknown>;
-        return typeof link.label === "string" && typeof link.href === "string"
-          ? [{ label: link.label, href: link.href }]
-          : [];
+        if (typeof link.label !== "string" || typeof link.href !== "string") return [];
+        const action = link.action === "download" || link.action === "link" ? link.action : undefined;
+        return [{ label: link.label, href: link.href, action }];
       })
     : [];
 

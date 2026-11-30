@@ -10,7 +10,7 @@ test("Her Leadership DNA coloca o pedido de informação antes de Apply e Prospe
   assert.deepEqual(links, [
     herLeadershipInfoLink,
     apply,
-    { label: "Programme prospectus", href: herLeadershipProspectusHref },
+    { label: "Programme prospectus", href: herLeadershipProspectusHref, action: "download" },
   ]);
 });
 
