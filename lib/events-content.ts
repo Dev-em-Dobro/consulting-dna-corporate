@@ -61,12 +61,15 @@ function mapEvent(item: CmsEvent): LeadershipEvent | null {
 }
 
 export async function getEvents(): Promise<LeadershipEvent[]> {
+  // The CMS is the source of truth: an event is listed only when it is
+  // published there. The bundled list is used only when the CMS is unreachable
+  // and to fill fields the CMS does not store (dates, gallery, bundled images).
   const result = await getList<CmsEvent>("events", { pageSize: 100 });
-  const managed = result?.items.map(mapEvent).filter((event): event is LeadershipEvent => event !== null) ?? [];
-  if (managed.length === 0) return staticEvents;
+  if (!result) return staticEvents;
+  const managed = result.items.map(mapEvent).filter((event): event is LeadershipEvent => event !== null);
 
   const staticBySlug = new Map(staticEvents.map((event) => [event.slug, event]));
-  const merged = managed.map((event) => {
+  return managed.map((event) => {
     const local = staticBySlug.get(event.slug);
     if (!local) return event;
     return {
@@ -83,8 +86,6 @@ export async function getEvents(): Promise<LeadershipEvent[]> {
       overview: event.overview.length > 0 ? event.overview : local.overview,
     };
   });
-  const seen = new Set(merged.map((event) => event.slug));
-  return [...staticEvents.filter((event) => !seen.has(event.slug)), ...merged];
 }
 
 export async function getEvent(slug: string): Promise<LeadershipEvent | undefined> {

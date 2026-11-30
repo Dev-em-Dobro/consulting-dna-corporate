@@ -7,9 +7,9 @@ import SiteShell from "@/components/SiteShell";
 import SolutionHero from "@/components/solutions/SolutionHero";
 import TypeLabel from "@/components/TypeLabel";
 import EventMeta from "@/components/events/EventMeta";
-import { eventContext, events } from "@/lib/events";
+import { eventContext } from "@/lib/events";
 import EventVisual from "@/components/events/EventVisual";
-import { getEvent } from "@/lib/events-content";
+import { getEvent, getEvents } from "@/lib/events-content";
 import { editorialFontClass, editorialFontVars } from "@/lib/fonts";
 import { localeAlternates, withPageSocial } from "@/lib/seo/alternates";
 
@@ -17,8 +17,8 @@ type LanguageQuery = { searchParams: Promise<{ lang?: string | string[] }> };
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return events.map(({ slug }) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getEvents()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
