@@ -7,11 +7,13 @@ export const herLeadershipInfoLink = {
   href: "https://www.surveymonkey.com/r/HCLDKWD",
 };
 
-/** Keep Apply and Prospectus as published, and put the info survey first. */
-export function herLeadershipLinks(links: { label: string; href: string }[]) {
+export type EventLink = { label: string; href: string; action?: "download" | "link" };
+
+/** Keep the legacy prospectus downloadable unless an editor selects another action. */
+export function herLeadershipLinks(links: EventLink[]): EventLink[] {
   const rest = links
     .filter((link) => link.href !== herLeadershipInfoLink.href)
-    .map((link) => (/prospectus/i.test(link.label) ? { ...link, href: herLeadershipProspectusHref } : link));
+    .map((link) => (/prospectus/i.test(link.label) ? { ...link, href: herLeadershipProspectusHref, action: link.action ?? "download" } : link));
   return [herLeadershipInfoLink, ...rest];
 }
 
@@ -33,7 +35,7 @@ export type LeadershipEvent = {
   imageContain?: boolean;
   featured?: boolean;
   gallery?: { src: string; alt: string }[];
-  links?: { label: string; href: string }[];
+  links?: EventLink[];
   status: "past" | "upcoming";
 };
 

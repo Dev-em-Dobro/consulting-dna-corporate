@@ -1,7 +1,8 @@
 import EventVisual from "@/components/events/EventVisual";
 import Link from "next/link";
 import EventMeta from "@/components/events/EventMeta";
-import { herLeadershipProspectusHref, eventContext, type LeadershipEvent } from "@/lib/events";
+import EventDownloadLink from "@/components/events/EventDownloadLink";
+import { eventContext, type LeadershipEvent } from "@/lib/events";
 
 export default function EventCard({ event, featured = false }: { event: LeadershipEvent; featured?: boolean }) {
   const href = `/events/${event.slug}`;
@@ -36,11 +37,18 @@ export default function EventCard({ event, featured = false }: { event: Leadersh
         {event.summary ? <p className={featured ? "mt-5 whitespace-pre-line text-[15px] leading-[1.7] text-muted sm:text-[16px]" : "mt-3 line-clamp-2 text-[14px] leading-[1.5] text-muted"}>{event.summary}</p> : null}
         <div className="mt-4 border-t border-line pt-3"><EventMeta event={event} /></div>
         {/* 01-10: o evento futuro não tem "Read more"  -  a descrição já está toda no cartão. */}
-        {event.status === "upcoming" ? (
+        {event.links?.some(link => event.status === "upcoming" || link.action === "download") && (
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-            {event.links?.map((link) => <a key={link.href} href={link.href} download={link.href === herLeadershipProspectusHref ? "Her_Leadership_DNA_Prospectus_2027.pdf" : undefined} className={link.href === "/contact" ? "contact-action" : "text-[14px] font-semibold text-brand-dark underline underline-offset-4"}>{link.label}</a>)}
+            {event.links.map(link => {
+              const className = link.href === "/contact" ? "contact-action" : "text-[14px] font-semibold text-brand-dark underline underline-offset-4";
+              if (link.action === "download") {
+                return <EventDownloadLink key={link.href} slug={event.slug} href={link.href} className={className}>{link.label}</EventDownloadLink>;
+              }
+              return event.status === "upcoming" && <a key={link.href} href={link.href} className={className}>{link.label}</a>;
+            })}
           </div>
-        ) : (
+        )}
+        {event.status === "past" && (
           <div className="mt-auto pt-4"><Link href={href} className="inline-flex items-center gap-2 font-semibold text-brand-dark underline">Learn more <span aria-hidden="true">→</span></Link></div>
         )}
       </div>
