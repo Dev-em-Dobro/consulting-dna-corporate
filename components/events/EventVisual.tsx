@@ -5,6 +5,7 @@ import LocalizedImage from "@/components/LocalizedImage";
 // keep their own URL, and event details always display the original artwork.
 const cardCovers: Record<string, string> = {
   "/events/her-leadership-dna-2027-cover.webp": "her-leadership-dna-2027-cover",
+  "/events/her-leadership-dna-2027-cohorts-cover.webp": "her-leadership-dna-2027-cohorts-cover",
   "/events/executive-series-2026-12-11.jpg": "executive-series-2026-12-11",
   "/events/executive-series-2026-09-18.jpg": "executive-series-2026-09-18",
   "/events/executive-series-11-june-2026.jpg": "executive-series-11-june-2026",
