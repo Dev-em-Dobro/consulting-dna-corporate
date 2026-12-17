@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { events, herLeadershipInfoLink, herLeadershipLinks, herLeadershipProspectusHref } from "../lib/events.ts";
 
-const apply = { label: "Apply for the inaugural cohort", href: "https://www.surveymonkey.com/r/DM3FXP5" };
+const apply = { label: "Apply here", href: "https://www.surveymonkey.com/r/DM3FXP5" };
 const prospectus = { label: "Programme prospectus", href: "https://docs.google.com/presentation/d/example/edit" };
 
 test("Her Leadership DNA coloca o pedido de informação antes de Apply e Prospectus", () => {
